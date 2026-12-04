@@ -1,4 +1,4 @@
-const CACHE = "muthabar-v2";
+const CACHE = "muthabar-v3";
 const ASSETS = [
   "./", "index.html", "css/app.css", "js/db.js", "js/app.js",
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",

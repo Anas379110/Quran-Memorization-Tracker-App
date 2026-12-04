@@ -1,0 +1,41 @@
+name: android-apk
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Wrap the PWA in an Android shell (Capacitor)
+        run: |
+          mkdir -p /tmp/shell && cd /tmp/shell
+          npm init -y >/dev/null
+          npm i @capacitor/core @capacitor/cli @capacitor/android --no-audit --no-fund
+          cp -r "$GITHUB_WORKSPACE/docs" www
+          npx cap init Muthabar com.anas379110.muthabar --web-dir www
+          npx cap add android
+          npx cap sync android
+      - name: Build debug-signed APK
+        working-directory: /tmp/shell/android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Collect APK
+        run: |
+          mkdir -p dist
+          cp /tmp/shell/android/app/build/outputs/apk/debug/app-debug.apk dist/muthabar.apk
+          ls -l dist/muthabar.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: muthabar-apk, path: dist/muthabar.apk }
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0.${{ github.run_number }}"
+          gh release create "$TAG" dist/muthabar.apk --title "Muthabar Android $TAG" --notes "Android build of the Muthabar web app (debug-signed APK: allow install from this source on your phone). The web version stays at https://anas379110.github.io/Quran-Memorization-Tracker-App/" --latest

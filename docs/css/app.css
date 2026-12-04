@@ -196,3 +196,7 @@ body{
 /* LTR fine-tuning */
 [dir="ltr"] .mistake-head,[dir="ltr"] .mem-row-head{direction:ltr}
 [dir="ltr"] body,[dir="ltr"] input,[dir="ltr"] textarea,[dir="ltr"] select,[dir="ltr"] button{font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+
+.app-actions{margin-top:12px}
+.app-actions a.qa-btn{text-decoration:none;color:inherit}
+.install-hint{margin:10px 4px 0;font-size:.85rem;opacity:.8;text-align:center}

@@ -9,7 +9,7 @@
     ar: {
       titleHome: "مُثابَر", titleQuran: "القرآن الكريم", titleReader: "القراءة", titleLibrary: "المكتبة", titleReview: "مراجعة الأخطاء",
       tabHome: "الرئيسية", tabQuran: "القرآن", tabLibrary: "المكتبة", tabReview: "مراجعة",
-      stMemorized: "آية محفوظة", stPct: "من المصحف", stMistakes: "خطأ مسجّل", stDue: "مراجعة مستحقة",
+      stMemorized: "آية محفوظة", stPct: "من المصحف", stMistakes: "خطأ مسجّل", stDue: "مراجعة مستحقة", installApp: "تثبيت التطبيق", apkApp: "تحميل تطبيق أندرويد (APK)", iosHint: "على آيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».",
       progressTitle: "تقدّم الحفظ الكلي",
       qaRead: "متابعة القراءة", qaReview: "مراجعة اليوم", qaLog: "سجل الأخطاء",
       searchPh: "ابحث عن سورة…",
@@ -41,7 +41,7 @@
     en: {
       titleHome: "Muthabar", titleQuran: "The Holy Quran", titleReader: "Reader", titleLibrary: "Library", titleReview: "Mistake Review",
       tabHome: "Home", tabQuran: "Quran", tabLibrary: "Library", tabReview: "Review",
-      stMemorized: "verses memorized", stPct: "of the Mushaf", stMistakes: "mistakes logged", stDue: "reviews due",
+      stMemorized: "verses memorized", stPct: "of the Mushaf", stMistakes: "mistakes logged", stDue: "reviews due", installApp: "Install app", apkApp: "Download Android app (APK)", iosHint: "On iPhone: tap Share, then Add to Home Screen.",
       progressTitle: "Overall memorization progress",
       qaRead: "Continue reading", qaReview: "Today's review", qaLog: "Mistake log",
       searchPh: "Search for a surah…",
@@ -383,6 +383,23 @@
       if (x.startsWith("reader=")) openSurah(+x.split("=")[1], false);
       else if (["home", "quran", "library", "review"].includes(x)) show(x, false);
     });
+
+    // Install button (PWA). Chrome/Edge/Android fire beforeinstallprompt; iOS gets a hint.
+    let deferredInstall = null;
+    const installBtn = $("#installBtn");
+    window.addEventListener("beforeinstallprompt", (ev) => {
+      ev.preventDefault(); deferredInstall = ev; installBtn.classList.remove("hidden");
+    });
+    installBtn.addEventListener("click", async () => {
+      if (!deferredInstall) return;
+      deferredInstall.prompt(); await deferredInstall.userChoice;
+      deferredInstall = null; installBtn.classList.add("hidden");
+    });
+    window.addEventListener("appinstalled", () => installBtn.classList.add("hidden"));
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    if (isIOS && !standalone) $("#iosHint").classList.remove("hidden");
+    if (standalone) $("#appActions").classList.add("hidden");
     if ("serviceWorker" in navigator) {
       try { await navigator.serviceWorker.register("sw.js"); } catch (e) { console.warn("SW registration failed", e); }
     }
