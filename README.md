@@ -4,7 +4,9 @@ A mobile-first progressive web app (PWA) for reading the Holy Quran, tracking me
 
 ## Live
 
-**https://muthabar-quran.onrender.com**
+**https://anas379110.github.io/Quran-Memorization-Tracker-App/**
+
+Static hosting via GitHub Pages (`docs/` folder on `main`).
 
 ## Features
 
@@ -20,7 +22,7 @@ A mobile-first progressive web app (PWA) for reading the Holy Quran, tracking me
 
 ## Tech
 
-HTML5 · CSS3 · Vanilla JavaScript · PWA · Service Worker · IndexedDB · Render (static hosting)
+HTML5 · CSS3 · Vanilla JavaScript · PWA · Service Worker · IndexedDB · GitHub Pages (static hosting)
 
 ## Data sources
 
@@ -31,14 +33,14 @@ HTML5 · CSS3 · Vanilla JavaScript · PWA · Service Worker · IndexedDB · Ren
 ## Run locally
 
 ```bash
-cd public && python3 -m http.server 8080
+cd docs && python3 -m http.server 8080
 # open http://localhost:8080
 ```
 
 ## Structure
 
 ```
-public/
+docs/
 ├── index.html            app shell (4 screens + reader + mistake sheet)
 ├── css/app.css           430px app-frame design, RTL Arabic UI
 ├── js/db.js              IndexedDB layer (memorized verses, mistakes, review stages)
