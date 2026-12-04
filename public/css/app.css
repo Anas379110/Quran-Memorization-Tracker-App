@@ -168,3 +168,31 @@ body{
 .tab-ico{font-size:1.2rem}
 .tab.active{color:var(--green-700)}
 .tab.active .tab-ico{transform:translateY(-1px)}
+
+/* SVG icons */
+.tab svg{width:22px;height:22px}
+.back-btn svg{width:20px;height:20px;display:block;margin:auto}
+[dir="ltr"] .back-btn svg{transform:scaleX(-1)}
+.qa-btn{display:flex;align-items:center;gap:12px}
+.qa-btn svg{width:24px;height:24px;flex:none;color:var(--green-500)}
+.qa-btn span{flex:1}
+[dir="ltr"] .qa-btn{text-align:left}
+
+/* Language button */
+.lang-btn{
+  border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;
+  font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:99px;cursor:pointer;
+  min-width:40px;
+}
+.lang-btn:active{background:rgba(255,255,255,.2)}
+
+/* Review empty state */
+.review-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px 20px;gap:12px}
+.empty-illus{width:110px;height:110px}
+.empty-title{font-size:1.15rem;font-weight:800;color:var(--green-900)}
+.empty-body{font-size:.88rem;color:var(--muted);line-height:1.8;max-width:300px}
+.empty-cta{margin-top:6px;padding-left:28px;padding-right:28px;flex:none;width:auto}
+
+/* LTR fine-tuning */
+[dir="ltr"] .mistake-head,[dir="ltr"] .mem-row-head{direction:ltr}
+[dir="ltr"] body,[dir="ltr"] input,[dir="ltr"] textarea,[dir="ltr"] select,[dir="ltr"] button{font-family:"Segoe UI",system-ui,-apple-system,sans-serif}

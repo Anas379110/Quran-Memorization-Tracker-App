@@ -5,18 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b3d2e">
 <meta name="description" content="تطبيق ويب لقراءة القرآن الكريم وتتبع تقدم الحفظ ومتابعة أخطاء التلاوة — يعمل دون اتصال">
-<title>مُثابَر — تتبع حفظ القرآن</title>
+<title>مُثابَر — Quran Memorization Tracker</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/app.css">
+<script>
+  (function(){try{var l=localStorage.getItem("muthabar-lang")||"ar";
+  document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";}catch(e){}})();
+</script>
 </head>
 <body>
 <div class="app-frame" id="app">
   <header class="topbar">
-    <button class="back-btn hidden" id="backBtn" aria-label="رجوع">→</button>
+    <button class="back-btn hidden" id="backBtn" aria-label="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
     <h1 id="screenTitle">مُثابَر</h1>
-    <span class="topbar-dot"></span>
+    <button class="lang-btn" id="langBtn" aria-label="language">EN</button>
   </header>
 
   <main id="screens">
@@ -28,25 +34,34 @@
         <div class="greg" id="gregDate">…</div>
       </div>
       <div class="stat-grid">
-        <div class="stat-card"><span class="stat-num" id="statMemorized">0</span><span class="stat-label">آية محفوظة</span></div>
-        <div class="stat-card"><span class="stat-num" id="statPct">0٪</span><span class="stat-label">من المصحف</span></div>
-        <div class="stat-card"><span class="stat-num" id="statMistakes">0</span><span class="stat-label">خطأ مسجّل</span></div>
-        <div class="stat-card"><span class="stat-num" id="statDue">0</span><span class="stat-label">مراجعة مستحقة</span></div>
+        <div class="stat-card"><span class="stat-num" id="statMemorized">0</span><span class="stat-label" data-i18n="stMemorized"></span></div>
+        <div class="stat-card"><span class="stat-num" id="statPct">0</span><span class="stat-label" data-i18n="stPct"></span></div>
+        <div class="stat-card"><span class="stat-num" id="statMistakes">0</span><span class="stat-label" data-i18n="stMistakes"></span></div>
+        <div class="stat-card"><span class="stat-num" id="statDue">0</span><span class="stat-label" data-i18n="stDue"></span></div>
       </div>
       <div class="progress-block">
-        <div class="progress-head"><span>تقدّم الحفظ الكلي</span><span id="progressText">0 / 6236</span></div>
+        <div class="progress-head"><span data-i18n="progressTitle"></span><span id="progressText"></span></div>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
       </div>
       <div class="quick-actions">
-        <button class="qa-btn" data-goto="quran">متابعة القراءة ←</button>
-        <button class="qa-btn" data-goto="review">مراجعة اليوم ←</button>
-        <button class="qa-btn" data-goto="library">سجل الأخطاء ←</button>
+        <button class="qa-btn" data-goto="quran">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.4 4.5 4.5 4.5c-.6 0-1 .4-1 1v12c0 .6.4 1 1 1 3.9 0 6 .5 7.5 2 1.5-1.5 3.6-2 7.5-2 .6 0 1-.4 1-1v-12c0-.6-.4-1-1-1-3.9 0-6 .5-7.5 2z"/><path d="M12 6.5v14"/></svg>
+          <span data-i18n="qaRead"></span>
+        </button>
+        <button class="qa-btn" data-goto="review">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          <span data-i18n="qaReview"></span>
+        </button>
+        <button class="qa-btn" data-goto="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>
+          <span data-i18n="qaLog"></span>
+        </button>
       </div>
     </section>
 
     <!-- QURAN (surah list) -->
     <section class="screen" data-screen="quran">
-      <div class="search-wrap"><input type="search" id="surahSearch" placeholder="ابحث عن سورة…"></div>
+      <div class="search-wrap"><input type="search" id="surahSearch" data-i18n-ph="searchPh"></div>
       <div class="surah-list" id="surahList"></div>
     </section>
 
@@ -55,7 +70,7 @@
       <div class="reader-head">
         <h2 id="readerTitle"></h2>
         <div class="reader-meta" id="readerMeta"></div>
-        <label class="trans-toggle"><input type="checkbox" id="transToggle"> عرض الترجمة الإنجليزية</label>
+        <label class="trans-toggle"><input type="checkbox" id="transToggle"> <span data-i18n="showTrans"></span></label>
       </div>
       <div class="bismillah" id="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <div id="verses"></div>
@@ -64,8 +79,8 @@
     <!-- LIBRARY -->
     <section class="screen" data-screen="library">
       <div class="seg">
-        <button class="seg-btn active" data-lib="memorized">المحفوظ</button>
-        <button class="seg-btn" data-lib="mistakes">سجل الأخطاء</button>
+        <button class="seg-btn active" data-lib="memorized" data-i18n="segMemorized"></button>
+        <button class="seg-btn" data-lib="mistakes" data-i18n="segMistakes"></button>
       </div>
       <div id="libMemorized" class="lib-pane"></div>
       <div id="libMistakes" class="lib-pane hidden"></div>
@@ -78,29 +93,41 @@
   </main>
 
   <nav class="tabbar">
-    <button class="tab active" data-goto="home"><span class="tab-ico">⌂</span>الرئيسية</button>
-    <button class="tab" data-goto="quran"><span class="tab-ico">▤</span>القرآن</button>
-    <button class="tab" data-goto="library"><span class="tab-ico">▦</span>المكتبة</button>
-    <button class="tab" data-goto="review"><span class="tab-ico">⟳</span>مراجعة</button>
+    <button class="tab active" data-goto="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+      <span data-i18n="tabHome"></span>
+    </button>
+    <button class="tab" data-goto="quran">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.4 4.5 4.5 4.5c-.6 0-1 .4-1 1v12c0 .6.4 1 1 1 3.9 0 6 .5 7.5 2 1.5-1.5 3.6-2 7.5-2 .6 0 1-.4 1-1v-12c0-.6-.4-1-1-1-3.9 0-6 .5-7.5 2z"/><path d="M12 6.5v14"/></svg>
+      <span data-i18n="tabQuran"></span>
+    </button>
+    <button class="tab" data-goto="library">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>
+      <span data-i18n="tabLibrary"></span>
+    </button>
+    <button class="tab" data-goto="review">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      <span data-i18n="tabReview"></span>
+    </button>
   </nav>
 
   <div class="sheet-backdrop hidden" id="sheetBackdrop">
     <div class="sheet" id="mistakeSheet">
-      <h3 id="sheetTitle">تسجيل خطأ تلاوة</h3>
+      <h3 data-i18n="sheetTitle"></h3>
       <p class="sheet-ayah" id="sheetAyahRef"></p>
-      <label>نوع الخطأ
+      <label><span data-i18n="mistakeType"></span>
         <select id="mistakeType">
-          <option value="تجويد">تجويد</option>
-          <option value="نسيان">نسيان / تلعثم</option>
-          <option value="تبديل">تبديل كلمة</option>
-          <option value="ترتيل">ترتيل / مخارج</option>
-          <option value="أخرى">أخرى</option>
+          <option value="tajweed" data-i18n="mtTajweed"></option>
+          <option value="hesitation" data-i18n="mtHesitation"></option>
+          <option value="substitution" data-i18n="mtSubstitution"></option>
+          <option value="pronunciation" data-i18n="mtPronunciation"></option>
+          <option value="other" data-i18n="mtOther"></option>
         </select>
       </label>
-      <label>ملاحظة<textarea id="mistakeNote" rows="3" placeholder="مثال: أخطأت في مدّ البدل…"></textarea></label>
+      <label><span data-i18n="noteLabel"></span><textarea id="mistakeNote" rows="3" data-i18n-ph="notePh"></textarea></label>
       <div class="sheet-actions">
-        <button class="btn-primary" id="saveMistake">حفظ</button>
-        <button class="btn-ghost" id="cancelMistake">إلغاء</button>
+        <button class="btn-primary" id="saveMistake" data-i18n="save"></button>
+        <button class="btn-ghost" id="cancelMistake" data-i18n="cancel"></button>
       </div>
     </div>
   </div>
