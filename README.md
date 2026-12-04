@@ -4,9 +4,9 @@ A mobile-first progressive web app (PWA) for reading the Holy Quran, tracking me
 
 ## Live
 
-**https://anas379110.github.io/Quran-Memorization-Tracker-App/**
+**https://quran-memorization-tracker-app.vercel.app/**
 
-Static hosting via GitHub Pages (`docs/` folder on `main`).
+Static hosting via Vercel (`docs/` folder on `main`).
 
 ## Install
 - **Android APK:** https://github.com/Anas379110/Quran-Memorization-Tracker-App/releases/latest/download/muthabar.apk (debug-signed: allow installing from this source). Built by the `android-apk` workflow (Capacitor) on every `v*` tag.
@@ -26,7 +26,7 @@ Static hosting via GitHub Pages (`docs/` folder on `main`).
 
 ## Tech
 
-HTML5 · CSS3 · Vanilla JavaScript · PWA · Service Worker · IndexedDB · GitHub Pages (static hosting)
+HTML5 · CSS3 · Vanilla JavaScript · PWA · Service Worker · IndexedDB · Vercel (static hosting)
 
 ## Data sources
 
