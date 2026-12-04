@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d2e">
+<meta name="description" content="تطبيق ويب لقراءة القرآن الكريم وتتبع تقدم الحفظ ومتابعة أخطاء التلاوة — يعمل دون اتصال">
+<title>مُثابَر — تتبع حفظ القرآن</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app-frame" id="app">
+  <header class="topbar">
+    <button class="back-btn hidden" id="backBtn" aria-label="رجوع">→</button>
+    <h1 id="screenTitle">مُثابَر</h1>
+    <span class="topbar-dot"></span>
+  </header>
+
+  <main id="screens">
+    <!-- HOME -->
+    <section class="screen active" data-screen="home">
+      <div class="hero-card">
+        <div class="clock" id="clock">--:--</div>
+        <div class="hijri" id="hijriDate">…</div>
+        <div class="greg" id="gregDate">…</div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><span class="stat-num" id="statMemorized">0</span><span class="stat-label">آية محفوظة</span></div>
+        <div class="stat-card"><span class="stat-num" id="statPct">0٪</span><span class="stat-label">من المصحف</span></div>
+        <div class="stat-card"><span class="stat-num" id="statMistakes">0</span><span class="stat-label">خطأ مسجّل</span></div>
+        <div class="stat-card"><span class="stat-num" id="statDue">0</span><span class="stat-label">مراجعة مستحقة</span></div>
+      </div>
+      <div class="progress-block">
+        <div class="progress-head"><span>تقدّم الحفظ الكلي</span><span id="progressText">0 / 6236</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="quick-actions">
+        <button class="qa-btn" data-goto="quran">متابعة القراءة ←</button>
+        <button class="qa-btn" data-goto="review">مراجعة اليوم ←</button>
+        <button class="qa-btn" data-goto="library">سجل الأخطاء ←</button>
+      </div>
+    </section>
+
+    <!-- QURAN (surah list) -->
+    <section class="screen" data-screen="quran">
+      <div class="search-wrap"><input type="search" id="surahSearch" placeholder="ابحث عن سورة…"></div>
+      <div class="surah-list" id="surahList"></div>
+    </section>
+
+    <!-- READER -->
+    <section class="screen" data-screen="reader">
+      <div class="reader-head">
+        <h2 id="readerTitle"></h2>
+        <div class="reader-meta" id="readerMeta"></div>
+        <label class="trans-toggle"><input type="checkbox" id="transToggle"> عرض الترجمة الإنجليزية</label>
+      </div>
+      <div class="bismillah" id="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div id="verses"></div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section class="screen" data-screen="library">
+      <div class="seg">
+        <button class="seg-btn active" data-lib="memorized">المحفوظ</button>
+        <button class="seg-btn" data-lib="mistakes">سجل الأخطاء</button>
+      </div>
+      <div id="libMemorized" class="lib-pane"></div>
+      <div id="libMistakes" class="lib-pane hidden"></div>
+    </section>
+
+    <!-- REVIEW -->
+    <section class="screen" data-screen="review">
+      <div id="reviewBox"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-goto="home"><span class="tab-ico">⌂</span>الرئيسية</button>
+    <button class="tab" data-goto="quran"><span class="tab-ico">▤</span>القرآن</button>
+    <button class="tab" data-goto="library"><span class="tab-ico">▦</span>المكتبة</button>
+    <button class="tab" data-goto="review"><span class="tab-ico">⟳</span>مراجعة</button>
+  </nav>
+
+  <div class="sheet-backdrop hidden" id="sheetBackdrop">
+    <div class="sheet" id="mistakeSheet">
+      <h3 id="sheetTitle">تسجيل خطأ تلاوة</h3>
+      <p class="sheet-ayah" id="sheetAyahRef"></p>
+      <label>نوع الخطأ
+        <select id="mistakeType">
+          <option value="تجويد">تجويد</option>
+          <option value="نسيان">نسيان / تلعثم</option>
+          <option value="تبديل">تبديل كلمة</option>
+          <option value="ترتيل">ترتيل / مخارج</option>
+          <option value="أخرى">أخرى</option>
+        </select>
+      </label>
+      <label>ملاحظة<textarea id="mistakeNote" rows="3" placeholder="مثال: أخطأت في مدّ البدل…"></textarea></label>
+      <div class="sheet-actions">
+        <button class="btn-primary" id="saveMistake">حفظ</button>
+        <button class="btn-ghost" id="cancelMistake">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

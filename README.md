@@ -1,19 +1,50 @@
-# Quran Memorization & Mistake Tracking Web App · Classification: Web / App
+# مُثابَر (Muthabar) — Quran Memorization & Mistake Tracking Web App
 
-> Project overview document — source code is not included.
+A mobile-first progressive web app (PWA) for reading the Holy Quran, tracking memorization progress, and following up on recitation mistakes with spaced-repetition review — fully offline after first load.
 
-## Project overview
-A mobile-designed web app for reading the Quran, tracking memorization progress, and tracking recitation mistakes with an experience close to native apps.
+## Live
 
-## Highlights
-- 4 screens: Home, Quran, Library with a dynamic clock and Arabic date
-- Verse reader with translation option and back button
-- 430px design that mimics a real iOS/Android app
+**https://muthabar-quran.onrender.com**
 
-## Role
-Web/App developer: build the web app from the frontend through backend services and integrations.
+## Features
 
-## Technologies used
-HTML5, CSS3, JavaScript, PWA, Service Worker, IndexedDB, Cloudflare Pages
+- **4 screens in a 430px app frame** that mimics a native iOS/Android app: Home, Quran, Library, Review
+- **Home** — live clock, Hijri (Islamic Umalqura) date alongside the Gregorian date, memorization stats and overall progress toward all 6,236 verses
+- **Quran** — the complete Quran: all 114 surahs / 6,236 verses in Uthmani script, with surah metadata (Meccan/Medinan, verse count) and live search
+- **Verse reader** — one verse per card, optional English translation toggle (Hilali–Khan), per-verse actions, back navigation, deep links (`#reader=36`)
+- **Memorization tracking** — mark any verse as memorized; per-surah progress bars in the Library
+- **Mistake tracking** — record recitation mistakes (tajweed, hesitation, word substitution, other) with notes per verse
+- **Spaced-repetition review** — mistakes are scheduled on 1, 3, 7, 14, 30-day stages; the Review screen walks through everything due
+- **Offline-first PWA** — service worker caches the app shell and full Quran data (~3.5 MB); installable on phones
+- **All data stays on the device** (IndexedDB) — no account, no server, no tracking
 
-Details in [TECHSTACK.md](./TECHSTACK.md).
+## Tech
+
+HTML5 · CSS3 · Vanilla JavaScript · PWA · Service Worker · IndexedDB · Render (static hosting)
+
+## Data sources
+
+- Arabic text (Uthmani script) and surah metadata: [Tanzil](https://tanzil.net) via [risan/quran-json](https://github.com/risan/quran-json) (MIT)
+- English translation: The Noble Qur'an (Hilali–Khan) via [QuranEnc](https://quranenc.com) / risan/quran-json
+- Hijri date: native `Intl.DateTimeFormat` with the `islamic-umalqura` calendar
+
+## Run locally
+
+```bash
+cd public && python3 -m http.server 8080
+# open http://localhost:8080
+```
+
+## Structure
+
+```
+public/
+├── index.html            app shell (4 screens + reader + mistake sheet)
+├── css/app.css           430px app-frame design, RTL Arabic UI
+├── js/db.js              IndexedDB layer (memorized verses, mistakes, review stages)
+├── js/app.js             routing, screens, reader, review engine
+├── sw.js                 offline service worker
+├── manifest.webmanifest  installable PWA manifest
+├── icons/                app icons
+└── data/                 quran-ar.json · quran-en.json · chapters.json
+```

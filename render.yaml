@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: muthabar-quran
+    runtime: static
+    staticPublishPath: public
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /data/*
+        name: Cache-Control
+        value: public, max-age=86400
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
