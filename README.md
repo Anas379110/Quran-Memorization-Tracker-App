@@ -50,3 +50,7 @@ docs/
 ├── icons/                app icons
 └── data/                 quran-ar.json · quran-en.json · chapters.json
 ```
+
+## Run with Docker
+
+The app is a static PWA (everything lives in `docs/`). `docker compose up --build` serves it with nginx on http://localhost:8080 — no build step, no backend. The image build is tested in CI on every push (see the `docker` workflow).
