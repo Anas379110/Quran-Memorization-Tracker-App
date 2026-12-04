@@ -364,6 +364,9 @@
 
   /* ---------- boot ---------- */
   (async function boot() {
+    const qlang = new URLSearchParams(location.search).get("lang");
+    if (qlang === "en" || qlang === "ar") { try { localStorage.setItem("muthabar-lang", qlang); } catch (e) {} LANG = qlang;
+      document.documentElement.lang = qlang; document.documentElement.dir = qlang === "ar" ? "rtl" : "ltr"; }
     wire();
     applyStaticI18n();
     tickClock();
