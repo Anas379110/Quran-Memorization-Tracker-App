@@ -8,6 +8,10 @@ A mobile-first progressive web app (PWA) for reading the Holy Quran, tracking me
 
 Static hosting via GitHub Pages (`docs/` folder on `main`).
 
+## Install
+- **Android APK:** https://github.com/Anas379110/Quran-Memorization-Tracker-App/releases/latest/download/muthabar.apk (debug-signed: allow installing from this source). Built by the `android-apk` workflow (Capacitor) on every `v*` tag.
+- **PWA:** open the live site and use the "Install" button in the app (or the browser's install option). Works offline after the first load.
+
 ## Features
 
 - **4 screens in a 430px app frame** that mimics a native iOS/Android app: Home, Quran, Library, Review
@@ -54,3 +58,7 @@ docs/
 ## Run with Docker
 
 The app is a static PWA (everything lives in `docs/`). `docker compose up --build` serves it with nginx on http://localhost:8080 — no build step, no backend. The image build is tested in CI on every push (see the `docker` workflow).
+
+## Roadmap (future development, not started)
+- Quran: future improvements alongside the Dar Al-Quran website, keeping the web app and the APK in sync.
+- Signed release APK.
